@@ -1,0 +1,46 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from openpyxl import Workbook
+from openpyxl.drawing.image import Image
+
+
+df = pd.read_csv(r"C:\Users\Monisha J\Downloads\archive (1)\BooksDatasetClean.csv")
+
+
+print("Statistics:\n")
+print(df.describe())
+
+print("Top 5 Rows:\n")
+print(df.head())
+
+print("Columns Inforamation:\n")
+print(df.dtypes)
+
+pivot = pd.pivot_table(df, index="Category", values="Amount", aggfunc="sum")
+print("Pivot Table:\n")
+print(pivot)
+
+pivot.plot(kind="bar", figsize=(8, 5), title="Pivot Table")
+plt.tight_layout()
+plt.savefig("chart.png")
+plt.close()
+
+wb = Workbook()
+ws1 = wb.active
+ws1.title = "statistics"
+
+ws1.append(["Statistics"])
+summary = df.describe()
+for row in statistics.itertuples():
+    ws1.append(list(row))
+
+ws2 = wb.create_sheet("Pivot Table")
+ws2.append(["Index"] + list(pivot.columns))
+for idx, row in pivot.iterrows():
+    ws2.append([idx] + list(row))
+
+img = Image("chart.png")
+ws2.add_image(img, "E2")
+
+
+print("Excel report saved as 'Excel_Report.xlsx'")
